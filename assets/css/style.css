@@ -197,7 +197,6 @@ button { font: inherit; color: inherit; }
 }
 .gate__input::-webkit-outer-spin-button,
 .gate__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.gate__input::placeholder { color: rgba(185, 161, 132, 0.62); font-weight: 300; font-size: 0.92rem; letter-spacing: 0; }
 .gate__input:focus { border-color: var(--gold-soft); background: rgba(255, 240, 215, 0.1); outline: none; }
 
 .gate__error {
