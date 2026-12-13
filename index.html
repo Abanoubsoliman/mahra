@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#2a1a10" />
+<meta name="description" content="صفحة خاصة" />
+<title>إلى مهرا</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232a1a10'/%3E%3Cpath d='M16 23.5s-6.2-3.8-6.2-8.2a3.5 3.5 0 0 1 6.2-2.1 3.5 3.5 0 0 1 6.2 2.1c0 4.4-6.2 8.2-6.2 8.2z' fill='%23c9a15c'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/fonts.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>
+  /* لو الكود اتكتب قبل كده في نفس الجلسة، الصفحة تفتح على طول من غير شاشة الكود */
+  try {
+    if (sessionStorage.getItem("mahra-unlocked") === "1") {
+      document.documentElement.classList.add("is-unlocked");
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="sparkle-layer" id="sparkles"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+<div class="frame-line" aria-hidden="true"></div>
+
+<!-- ============ شاشة الكود ============ -->
+<div class="gate" id="gate">
+  <div class="gate__box">
+    <p class="gate__eyebrow">إلى</p>
+    <h1 class="gate__name">مهرا</h1>
+    <div class="rule rule--short" aria-hidden="true"></div>
+    <p class="gate__hint">اكتب الكود عشان تفتح</p>
+    <form class="gate__form" id="gate-form" autocomplete="off" novalidate>
+      <label class="sr-only" for="gate-code">الكود</label>
+      <input class="gate__input" id="gate-code" name="code" type="tel" inputmode="numeric"
+             maxlength="4" placeholder="٤ أرقام" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <button class="btn" type="submit">دخول</button>
+    </form>
+    <p class="gate__error" id="gate-error" role="alert" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- ============ الموقع ============ -->
+<main class="page" id="page">
+
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">إلى</p>
+      <h1 class="hero__name">مهرا</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="hero__line">كل ذكرى حلوة فينا<br />في مكان واحد</p>
+    </div>
+    <p class="hero__date">٢١ ديسمبر</p>
+    <a class="scroll-hint" href="#counter" aria-label="انزل تحت">
+      <span class="scroll-hint__line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <section class="section counter" id="counter">
+    <div class="section__head reveal">
+      <h2 class="section__title">باقي على ٢١ ديسمبر</h2>
+      <p class="section__sub">كل لحظة تقرّب الموعد.</p>
+    </div>
+    <div class="count-grid reveal" id="count-grid" role="timer" aria-label="الوقت الباقي على ٢١ ديسمبر">
+      <div class="count-cell"><span class="count-num" id="cd-days">٠٠</span><span class="count-label">يوم</span></div>
+      <div class="count-cell"><span class="count-num" id="cd-hours">٠٠</span><span class="count-label">ساعة</span></div>
+      <div class="count-cell"><span class="count-num" id="cd-mins">٠٠</span><span class="count-label">دقيقة</span></div>
+      <div class="count-cell"><span class="count-num" id="cd-secs">٠٠</span><span class="count-label">ثانية</span></div>
+    </div>
+  </section>
+
+  <section class="section memories" id="memories">
+    <div class="section__head reveal">
+      <h2 class="section__title">ذكرياتنا</h2>
+      <p class="section__sub">كل صورة تحكي شيئًا، ولكل شيء مكان هنا.</p>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="0">
+          <img src="assets/img/01.jpg" width="1200" height="1500" alt="ذكرى أولى" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>أول مرة</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="1">
+          <img src="assets/img/02.jpg" width="1200" height="820" alt="ذكرى ثانية" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>أول ضحكة</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="2">
+          <img src="assets/img/03.jpg" width="1100" height="1100" alt="ذكرى ثالثة" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>يوم طويل</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="3">
+          <img src="assets/img/04.jpg" width="1200" height="1450" alt="ذكرى رابعة" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>مكان هادي</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="4">
+          <img src="assets/img/05.jpg" width="1200" height="900" alt="ذكرى خامسة" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>مساء جميل</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <button class="shot__btn" type="button" data-index="5">
+          <img src="assets/img/06.jpg" width="1200" height="1600" alt="ذكرى سادسة" loading="lazy" decoding="async" />
+        </button>
+        <figcaption>ذكرى جديدة</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section words" id="words">
+    <div class="section__head reveal">
+      <h2 class="section__title">كلام بينّا</h2>
+    </div>
+    <div class="words__body reveal">
+      <p>هناك من يمرّ، وهناك من يبقى. وأنتِ من الباقين.</p>
+      <p>جمعتُ لكِ هنا لحظات صغيرة أحبها، وتركتُ مكانًا لكل ما هو آتٍ بيننا.</p>
+      <p>كل عام وأنتِ بخير، وكل ذكرى قادمة أجمل من التي قبلها.</p>
+      <p class="words__sign">أبانوب</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="rule rule--short" aria-hidden="true"></div>
+    <p class="footer__date">٢١ ديسمبر</p>
+  </footer>
+
+</main>
+
+<!-- ============ عرض الصورة كبيرة ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة" hidden>
+  <button class="lightbox__close" id="lb-close" type="button" aria-label="إغلاق">×</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" type="button" aria-label="السابق">›</button>
+  <button class="lightbox__nav lightbox__nav--next" id="lb-next" type="button" aria-label="التالي">‹</button>
+  <figure class="lightbox__fig">
+    <img id="lb-img" src="" alt="" />
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
