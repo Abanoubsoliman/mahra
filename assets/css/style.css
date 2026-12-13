@@ -181,7 +181,8 @@ button { font: inherit; color: inherit; }
 }
 
 .gate__input {
-  width: 10.2rem;
+  flex: 0 0 auto;
+  width: 10.6rem;
   padding: 0.66rem 0.4rem;
   text-align: center;
   font-family: var(--font-body);
@@ -196,7 +197,7 @@ button { font: inherit; color: inherit; }
 }
 .gate__input::-webkit-outer-spin-button,
 .gate__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.gate__input::placeholder { color: rgba(185, 161, 132, 0.6); font-weight: 300; font-size: 0.95rem; letter-spacing: 0; }
+.gate__input::placeholder { color: rgba(185, 161, 132, 0.62); font-weight: 300; font-size: 0.92rem; letter-spacing: 0; }
 .gate__input:focus { border-color: var(--gold-soft); background: rgba(255, 240, 215, 0.1); outline: none; }
 
 .gate__error {
