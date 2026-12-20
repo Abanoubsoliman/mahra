@@ -345,7 +345,7 @@ html.is-unlocked .scene { opacity: 1; }
   perspective: 1500px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
+  touch-action: none;
   outline: none;
 }
 .env:focus-visible { outline: 1px solid var(--gold-soft); outline-offset: 8px; border-radius: 6px; }
@@ -819,6 +819,7 @@ const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44
   var moved = false;
   var suppressClick = false;
   var THRESHOLD = 46;
+  var lastDy = 0;
 
   if (motes && !RM) {
     var count = window.matchMedia('(max-width: 640px)').matches ? 10 : 16;
@@ -875,6 +876,7 @@ const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44
     if (opened) return;
     dragging = true;
     moved = false;
+    lastDy = 0;
     startY = event.clientY;
     if (env.setPointerCapture) {
       try { env.setPointerCapture(event.pointerId); } catch (e) {}
@@ -885,6 +887,7 @@ const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44
   env.addEventListener('pointermove', function (event) {
     if (!dragging || opened) return;
     var dy = startY - event.clientY;
+    lastDy = dy;
     if (Math.abs(dy) > 6) moved = true;
     if (dy > 0) {
       var p = Math.min(dy / 92, 1);
@@ -914,7 +917,12 @@ const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44
     if (!dragging) return;
     dragging = false;
     flap.style.transition = '';
-    flap.style.transform = '';
+    if (lastDy > THRESHOLD) {
+      open();
+    } else {
+      flap.style.transform = '';
+      lastDy = 0;
+    }
   });
 
   env.addEventListener('click', function () {
