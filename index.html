@@ -401,7 +401,11 @@ html.is-unlocked .scene { opacity: 1; }
   inset: 0;
 }
 .env__front::before {
-  background: linear-gradient(180deg, rgba(88, 58, 34, 0.26), rgba(88, 58, 34, 0) 14%, rgba(255, 248, 232, 0.34) 15%, rgba(255, 248, 232, 0) 40%);
+  background: linear-gradient(180deg, rgba(255, 248, 232, 0.42), rgba(255, 248, 232, 0) 26%);
+  transition: background 0.5s ease 0.3s;
+}
+.env.is-open .env__front::before {
+  background: linear-gradient(180deg, rgba(84, 55, 32, 0.24), rgba(84, 55, 32, 0) 18%);
 }
 .env__front::after {
   background: linear-gradient(90deg, rgba(255, 248, 232, 0.14), rgba(255, 248, 232, 0) 34%, rgba(120, 84, 52, 0) 70%, rgba(120, 84, 52, 0.1));
