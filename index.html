@@ -160,82 +160,8 @@ button { font: inherit; color: inherit; }
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: calc(var(--frame-inset) + 18px) var(--page-x);
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-.gate__box {
-  width: min(430px, 100%);
-  text-align: center;
-  padding: clamp(30px, 7vw, 52px) clamp(20px, 6vw, 40px);
-  border: 1px solid var(--gold-line);
-  border-radius: clamp(16px, 3vw, 26px);
-  background: linear-gradient(170deg, rgba(84, 58, 40, 0.45), rgba(30, 18, 13, 0.55));
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 215, 0.06);
-  backdrop-filter: blur(2px);
-}
-
-.gate__eyebrow {
-  margin: 0 0 0.4rem;
-  font-size: clamp(1rem, 3.4vw, 1.2rem);
-  font-weight: 600;
-  color: var(--gold);
-}
-
-.gate__name {
-  margin: 0;
-  font-size: clamp(3.2rem, 15vw, 4.6rem);
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--cream);
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-}
-
-.gate__hint {
-  margin: 0 0 1.2rem;
-  color: var(--muted);
-  font-size: 0.98rem;
-}
-
-.gate__form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  justify-content: center;
-  align-items: center;
-}
-
-.gate__input {
-  flex: 0 0 auto;
-  width: 10.6rem;
-  padding: 0.66rem 0.4rem;
-  text-align: center;
-  font-family: var(--font-body);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--cream);
-  background: rgba(255, 240, 215, 0.06);
-  border: 1px solid var(--gold-line);
-  border-radius: 12px;
-  transition: border-color 0.25s ease, background 0.25s ease;
-  -moz-appearance: textfield;
-}
-.gate__input::-webkit-outer-spin-button,
-.gate__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.gate__input:focus { border-color: var(--gold-soft); background: rgba(255, 240, 215, 0.1); outline: none; }
-
-.gate__error {
-  min-height: 1.4rem;
-  margin: 0.9rem 0 0;
-  font-size: 0.9rem;
-  color: #e8a58d;
-}
-
-.gate.is-wrong .gate__box { animation: shake 0.4s ease; }
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-7px); }
-  75% { transform: translateX(7px); }
+  padding: calc(var(--frame-inset) + 12px) var(--page-x);
+  transition: opacity 0.75s ease, visibility 0.75s ease;
 }
 
 html.is-unlocked .gate {
@@ -245,6 +171,271 @@ html.is-unlocked .gate {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.gate::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(140vw, 900px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 206, 150, 0.1), rgba(255, 206, 150, 0.03) 45%, rgba(255, 206, 150, 0) 70%);
+  pointer-events: none;
+}
+
+.gate__card {
+  position: relative;
+  width: min(430px, 100%);
+  padding: clamp(30px, 7.5vw, 46px) clamp(20px, 6vw, 40px) clamp(26px, 6vw, 36px);
+  text-align: center;
+  border: 1px solid rgba(201, 161, 92, 0.3);
+  border-radius: clamp(18px, 3.2vw, 26px);
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(255, 226, 184, 0.1), rgba(255, 226, 184, 0) 60%),
+    linear-gradient(168deg, rgba(88, 61, 42, 0.5), rgba(26, 15, 10, 0.62));
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 215, 0.08);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s ease;
+}
+
+.gate__card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(201, 161, 92, 0.15);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.gate__card.is-correct {
+  transform: scale(1.015);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5), 0 0 70px rgba(201, 161, 92, 0.25), inset 0 1px 0 rgba(255, 240, 215, 0.12);
+}
+
+.gate__eyebrow {
+  margin: 0 0 0.15em;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 3.1vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  opacity: 0;
+  animation: gateIn 0.9s ease 0.12s forwards;
+}
+
+.gate__name {
+  margin: 0;
+  font-family: "Great Vibes", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(3.1rem, 14vw, 4.1rem);
+  line-height: 1.15;
+  padding-bottom: 0.08em;
+  color: #f8ead3;
+  text-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 26px rgba(230, 205, 148, 0.18);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: gateName 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) 0.26s forwards;
+}
+
+.gate__rule {
+  display: block;
+  width: min(150px, 46%);
+  height: 1px;
+  margin: clamp(12px, 3vw, 18px) auto clamp(10px, 2.4vw, 14px);
+  background: linear-gradient(90deg, transparent, var(--gold) 18%, var(--gold-soft) 50%, var(--gold) 82%, transparent);
+  opacity: 0;
+  transform: scaleX(0.2);
+  animation: gateRule 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s forwards;
+}
+
+.gate__heart {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 0 auto clamp(10px, 2.6vw, 16px);
+  fill: #8a5c3a;
+  filter: drop-shadow(0 0 6px rgba(230, 205, 148, 0.3));
+  opacity: 0;
+  animation: gateIn 0.9s ease 0.82s forwards;
+}
+
+.gate__hint {
+  margin: 0 0 clamp(16px, 4vw, 22px);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(0.86rem, 3.2vw, 0.96rem);
+  color: var(--muted);
+  opacity: 0;
+  animation: gateIn 0.9s ease 0.9s forwards;
+}
+
+.gate__form {
+  margin: 0;
+  opacity: 0;
+  animation: gateIn 0.9s ease 1s forwards;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2.8vw, 14px);
+  direction: ltr;
+  margin: 0 auto clamp(18px, 4.4vw, 24px);
+}
+
+.slot {
+  position: relative;
+  width: clamp(50px, 14.5vw, 62px);
+  height: clamp(62px, 18vw, 76px);
+  border-radius: clamp(12px, 3vw, 16px);
+  background: linear-gradient(180deg, rgba(255, 240, 215, 0.07), rgba(255, 240, 215, 0.015));
+  border: 1px solid rgba(201, 161, 92, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 215, 0.1), 0 12px 26px rgba(0, 0, 0, 0.26);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.3s ease;
+  overflow: hidden;
+}
+
+.slot.is-active {
+  border-color: rgba(230, 205, 148, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 215, 0.16), 0 0 22px rgba(201, 161, 92, 0.2), 0 12px 26px rgba(0, 0, 0, 0.26);
+}
+
+.slot.is-filled {
+  border-color: rgba(230, 205, 148, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 215, 0.16), 0 0 26px rgba(201, 161, 92, 0.24), 0 12px 26px rgba(0, 0, 0, 0.26);
+}
+
+.slot.pop .slot__input { animation: digitPop 0.44s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+
+.slot__input {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 7.4vw, 31px);
+  font-weight: 400;
+  color: #f8ead3;
+  caret-color: transparent;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.slot__input::-webkit-outer-spin-button,
+.slot__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.slot__ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 7.4vw, 31px);
+  color: rgba(230, 205, 148, 0.5);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.slot__ghost.is-in {
+  opacity: 1;
+  transform: none;
+  animation: ghostPop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.slot__ghost.is-out { opacity: 0; transform: translateY(-8px); }
+
+.slot__caret {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 2px;
+  height: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(230, 205, 148, 0), #e6cd94, rgba(230, 205, 148, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+.slot.is-active .slot__caret { opacity: 1; animation: caretBlink 1.15s steps(1, end) infinite; }
+.slot.is-active.is-filled .slot__caret { display: none; }
+
+.gate .btn {
+  opacity: 0.92;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.25s ease, opacity 0.3s ease;
+}
+.gate__form:not(.is-ready) .btn { opacity: 0.72; }
+
+.gate__error {
+  min-height: 1.3rem;
+  margin: 0.85rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: #e8a58d;
+}
+
+.gate.is-wrong .gate__card { animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  42% { transform: translateX(7px); }
+  66% { transform: translateX(-4px); }
+  85% { transform: translateX(2px); }
+}
+
+@keyframes gateIn {
+  to { opacity: 1; }
+}
+@keyframes gateName {
+  0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.02em; }
+  100% { opacity: 1; transform: none; letter-spacing: 0; }
+}
+@keyframes gateRule {
+  to { opacity: 0.9; transform: scaleX(1); }
+}
+@keyframes digitPop {
+  0% { transform: scale(0.55) translateY(6px); opacity: 0; }
+  60% { transform: scale(1.06) translateY(0); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ghostPop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.05; }
+}
+
+@media (min-width: 720px) {
+  .gate__card { width: min(500px, 100%); padding: 54px 48px 44px; }
+  .gate__name { font-size: 4.5rem; }
+  .gate__hint { font-size: 1rem; }
+  .slot { width: 76px; height: 90px; border-radius: 18px; }
+  .slot__input, .slot__ghost { font-size: 36px; }
+  .slots { gap: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate__eyebrow,
+  .gate__name,
+  .gate__rule,
+  .gate__heart,
+  .gate__hint,
+  .gate__form { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .slot.pop .slot__input,
+  .slot__ghost.is-in { animation: none !important; }
+  .slot.is-active .slot__caret { animation: none !important; opacity: 1; }
+  .gate.is-wrong .gate__card { animation: none !important; }
 }
 /* ================= خطوط (ملفوفة جوه الصفحة، من غير أي CDN) ================= */
 @font-face {
@@ -666,15 +857,41 @@ html.js .reader.is-open .ln {
 
 <!-- ============ شاشة الكود ============ -->
 <div class="gate" id="gate" dir="rtl" lang="ar">
-  <div class="gate__box">
+  <div class="gate__card" id="gate-card">
     <p class="gate__eyebrow">إلى</p>
-    <h1 class="gate__name">مهرا</h1>
-    <div class="rule rule--short" aria-hidden="true"></div>
+    <h1 class="gate__name">Muhra</h1>
+    <span class="gate__rule" aria-hidden="true"></span>
+    <svg class="gate__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.2-4.9-8.2-11A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 20.2 10c0 6.1-8.2 11-8.2 11z"/></svg>
     <p class="gate__hint">اكتب الكود المكوّن من ٤ أرقام عشان تفتح</p>
+
     <form class="gate__form" id="gate-form" autocomplete="off" novalidate>
-      <label class="sr-only" for="gate-code">الكود</label>
-      <input class="gate__input" id="gate-code" name="code" type="tel" inputmode="numeric"
-             maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div class="slots" id="slots" role="group" aria-label="الكود">
+        <label class="sr-only" for="gate-code">الكود</label>
+        <span class="slot">
+          <input class="slot__input" id="gate-code" name="code" type="tel" inputmode="numeric" maxlength="1"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الرقم الأول" />
+          <span class="slot__ghost" aria-hidden="true"></span>
+          <span class="slot__caret" aria-hidden="true"></span>
+        </span>
+        <span class="slot">
+          <input class="slot__input" type="tel" inputmode="numeric" maxlength="1"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الرقم الثاني" />
+          <span class="slot__ghost" aria-hidden="true"></span>
+          <span class="slot__caret" aria-hidden="true"></span>
+        </span>
+        <span class="slot">
+          <input class="slot__input" type="tel" inputmode="numeric" maxlength="1"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الرقم الثالث" />
+          <span class="slot__ghost" aria-hidden="true"></span>
+          <span class="slot__caret" aria-hidden="true"></span>
+        </span>
+        <span class="slot">
+          <input class="slot__input" type="tel" inputmode="numeric" maxlength="1"
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الرقم الرابع" />
+          <span class="slot__ghost" aria-hidden="true"></span>
+          <span class="slot__caret" aria-hidden="true"></span>
+        </span>
+      </div>
       <button class="btn" type="submit">دخول</button>
     </form>
     <p class="gate__error" id="gate-error" role="alert" aria-live="polite"></p>
@@ -736,25 +953,33 @@ html.js .reader.is-open .ln {
 </div>
 
 <script>
-/* الكود متخزن هنا كـ hash (SHA-256) ومش موجود مكتوب في الملف.
-   عشان تغيّره: افتح الترمنال واكتب
-   printf 'الكودالجديد' | sha256sum
-   وحط الناتج مكان القيمة اللي تحت. */
-const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44f04";
-
 /* ---------- فتح الموقع بالكود ---------- */
 (function gate() {
+  /* الكود متخزن هنا كـ hash (SHA-256) ومش موجود مكتوب في الملف.
+     عشان تغيّره: printf 'الكودالجديد' | sha256sum  وحط الناتج مكان القيمة اللي تحت. */
+  const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44f04";
+
   const gateEl = document.getElementById("gate");
   const form = document.getElementById("gate-form");
-  const input = document.getElementById("gate-code");
+  const card = document.getElementById("gate-card");
+  const slotsWrap = document.getElementById("slots");
   const error = document.getElementById("gate-error");
-  if (!gateEl || !form || !input) return;
+  const inputs = Array.from(document.querySelectorAll(".slot__input"));
+  const slots = Array.from(document.querySelectorAll(".slot"));
+  const ghosts = Array.from(document.querySelectorAll(".slot__ghost"));
+  if (!gateEl || !form || !inputs.length) return;
+
+  const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+  const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let demoStopped = false;
+  let busy = false;
+  let submitTimer = 0;
 
   function reveal() {
     document.documentElement.classList.add("is-unlocked");
     document.body.classList.add("unlocked");
     try { sessionStorage.setItem("mahra-unlocked", "1"); } catch (e) {}
-    setTimeout(() => { gateEl.setAttribute("hidden", ""); }, 700);
+    setTimeout(function () { gateEl.setAttribute("hidden", ""); }, 820);
   }
 
   if (document.documentElement.classList.contains("is-unlocked")) {
@@ -762,49 +987,175 @@ const GATE_HASH = "44c59909f17c296d6f2ec4a53efac3a951add75aa67616d9c5d9d2f5fbb44
     return;
   }
 
-  const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
-
-  function normalize(value) {
-    let out = "";
-    for (const ch of value.trim()) {
-      const i = arabicDigits.indexOf(ch);
-      if (i > -1) { out += String(i); continue; }
-      if (ch >= "0" && ch <= "9") out += ch;
-    }
-    return out;
+  function toLatin(ch) {
+    const i = arabicDigits.indexOf(ch);
+    if (i > -1) return String(i);
+    if (ch >= "0" && ch <= "9") return ch;
+    return "";
   }
 
   async function sha256Hex(text) {
     if (!window.crypto || !window.crypto.subtle) return null;
     const bytes = new TextEncoder().encode(text);
     const buf = await window.crypto.subtle.digest("SHA-256", bytes);
-    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const code = normalize(input.value);
+  function currentCode() {
+    return inputs.map(function (el) { return el.value; }).join("");
+  }
+
+  function refresh() {
+    slots.forEach(function (slot, i) {
+      const filled = !!inputs[i].value;
+      slot.classList.toggle("is-filled", filled);
+      slot.classList.toggle("is-active", document.activeElement === inputs[i]);
+    });
+    form.classList.toggle("is-ready", currentCode().length === 4);
+  }
+
+  function pop(i) {
+    slots[i].classList.remove("pop");
+    void slots[i].offsetWidth;
+    slots[i].classList.add("pop");
+  }
+
+  function stopDemo() {
+    if (demoStopped) return;
+    demoStopped = true;
+    ghosts.forEach(function (g) { g.textContent = ""; g.classList.remove("is-in", "is-out"); });
+  }
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* الكود بيكتب نفسه في الخانات مرة ورا مرة، وبعدين بيمسح — للعرض بس */
+  async function demo() {
+    if (RM) return;
+    await wait(1500);
+    while (!demoStopped) {
+      for (let i = 0; i < 4; i += 1) {
+        if (demoStopped) return;
+        ghosts[i].textContent = String(Math.floor(Math.random() * 10));
+        ghosts[i].classList.add("is-in");
+        await wait(300);
+      }
+      await wait(1350);
+      if (demoStopped) return;
+      ghosts.forEach(function (g) { g.classList.add("is-out"); });
+      await wait(430);
+      ghosts.forEach(function (g) { g.textContent = ""; g.classList.remove("is-in", "is-out"); });
+      await wait(600);
+    }
+  }
+
+  async function submit() {
+    if (busy) return;
+    const code = currentCode();
     if (code.length !== 4) {
       error.textContent = "اكتب ٤ أرقام.";
+      const empty = inputs.findIndex(function (el) { return !el.value; });
+      (inputs[empty === -1 ? 0 : empty]).focus({ preventScroll: true });
       return;
     }
+    busy = true;
     const hash = await sha256Hex(code);
+    busy = false;
     if (!hash) {
       error.textContent = "المتصفح ده مش بيدعم الفتح من غير إنترنت. جرّب متصفح تاني.";
       return;
     }
     if (hash === GATE_HASH) {
       error.textContent = "";
-      reveal();
+      card.classList.add("is-correct");
+      setTimeout(reveal, RM ? 0 : 460);
     } else {
       error.textContent = "الكود غلط، جرّب تاني.";
       gateEl.classList.add("is-wrong");
-      setTimeout(() => gateEl.classList.remove("is-wrong"), 450);
-      input.select();
+      setTimeout(function () { gateEl.classList.remove("is-wrong"); }, 500);
+      inputs.forEach(function (el) { el.value = ""; });
+      refresh();
+      setTimeout(function () { inputs[0].focus({ preventScroll: true }); }, 280);
     }
+  }
+
+  inputs.forEach(function (el, i) {
+    el.addEventListener("pointerdown", stopDemo);
+    el.addEventListener("focus", function () {
+      stopDemo();
+      try { el.select(); } catch (e) {}
+      refresh();
+    });
+    el.addEventListener("blur", refresh);
+
+    el.addEventListener("input", function () {
+      stopDemo();
+      const digits = Array.from(el.value).map(toLatin).join("");
+      const d = digits.slice(-1);
+      el.value = d;
+      if (d) pop(i);
+      if (d && i < 3) inputs[i + 1].focus({ preventScroll: true });
+      refresh();
+      if (currentCode().length === 4) {
+        clearTimeout(submitTimer);
+        submitTimer = setTimeout(submit, 300);
+      }
+    });
+
+    el.addEventListener("keydown", function (event) {
+      stopDemo();
+      if (event.key === "Backspace") {
+        if (!el.value && i > 0) {
+          event.preventDefault();
+          inputs[i - 1].value = "";
+          inputs[i - 1].focus({ preventScroll: true });
+          refresh();
+        }
+      } else if (event.key === "ArrowLeft" && i > 0) {
+        event.preventDefault();
+        inputs[i - 1].focus({ preventScroll: true });
+      } else if (event.key === "ArrowRight" && i < 3) {
+        event.preventDefault();
+        inputs[i + 1].focus({ preventScroll: true });
+      }
+    });
+
+    el.addEventListener("paste", function (event) {
+      event.preventDefault();
+      stopDemo();
+      const data = event.clipboardData || window.clipboardData;
+      const text = data ? data.getData("text") || "" : "";
+      const digits = Array.from(text).map(toLatin).join("").slice(0, 4);
+      if (!digits) return;
+      digits.split("").forEach(function (d, k) {
+        if (inputs[k]) { inputs[k].value = d; pop(k); }
+      });
+      refresh();
+      const next = Math.min(digits.length, 3);
+      inputs[next].focus({ preventScroll: true });
+      if (digits.length === 4) {
+        clearTimeout(submitTimer);
+        submitTimer = setTimeout(submit, 300);
+      }
+    });
   });
 
-  input.focus({ preventScroll: true });
+  if (slotsWrap) {
+    slotsWrap.addEventListener("click", function (event) {
+      if (event.target.classList && event.target.classList.contains("slot__input")) return;
+      const empty = inputs.findIndex(function (el) { return !el.value; });
+      (inputs[empty === -1 ? 0 : empty]).focus({ preventScroll: true });
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    stopDemo();
+    clearTimeout(submitTimer);
+    submit();
+  });
+
+  refresh();
+  demo();
 })();
 /* ---------- المشهد: الظرف والرسالة ---------- */
 (function letter() {
